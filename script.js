@@ -276,6 +276,7 @@ function createOzoneMap() {
       },
       tooltip: [
         { field: "Geography", title: "Neighborhood" },
+        { field: "Borough" },
         { field: "Ozone_ED_rate", title: "Ozone ER Rate", format: ".1f" },
       ],
     },
@@ -335,6 +336,7 @@ function createPM25Map() {
       },
       tooltip: [
         { field: "Geography", title: "Neighborhood" },
+        { field: "Borough" },
         { field: "PM25", title: "PM2.5", format: ".2f" },
       ],
     },
