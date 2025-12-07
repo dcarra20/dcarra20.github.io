@@ -69,8 +69,8 @@ The approach aggregates temporal data to create one embedding per neighborhood. 
 **Dimensionality Reduction Comparison:**
 
 - **PCA (67.3% variance)**: Linear, interpretable axes, but misses nonlinear patterns
-- **t-SNE**: Good local structure but can distort global relationships
-- **UMAP**: Best balance of local and global structure, clearer clusters
+- **t-SNE**: Good local structure but distorts global relationships as not all neighborhoods have constant levels of pollutants in their contained neighborhoods
+- **UMAP**: Best balance of local and global structure and creates a more clear structure for analysis
 
 ---
 
@@ -80,8 +80,8 @@ The visualization interface consists of 6 coordinated views organized in a respo
 
 ### Main View
    **Embedding Scatterplot**: Shows all 42 neighborhoods in 2D projection space
-      - X/Y axes: UMAP/PCA/t-SNE dimensions (user-selectable)
-      - Size: Air quality score (larger = worse pollution)
+      - X/Y axes: UMAP/PCA/t-SNE dimensions (user-selectable to see different embeddings)
+      - Size: Air quality score (larger circle = worse pollution)
       - Color: Borough
       - Interaction: Click to select neighborhoods; selection propagates to all views
    **Borough Bar Chart**: Counts of neighborhoods per borough
@@ -121,12 +121,12 @@ The visualization interface consists of 6 coordinated views organized in a respo
 1. **High-Pollution Cluster** (top-right in UMAP):
 
    - Central Bronx neighborhoods (i.e. Hunts Point, Morrisania, Highbridge), Central and East Harlem
-   - High Ozone ER rates (80-120 per 100k), and elevated levels of PM2.5 (8-10 µg/m³)
+   - High Ozone ER rates (about 80-120 per 100k people), and elevated levels of PM2.5 (8-10 µg/m³)
 
 2. **Low-Pollution Cluster** (bottom-left in UMAP):
 
    - Outer Queens (i.e. Bayside, Flushing) and Staten Island
-   - Low Ozone ER rates (<20 per 100k), lower levels of PM2.5 (6-7 µg/m³)
+   - Low Ozone ER rates (<20 per 100k people), lower levels of PM2.5 (6-7 µg/m³)
 
 3. **Mixed Areas** (center):
    - Most of Brooklyn, Queens, and Manhattan (excluding Harlem)
@@ -136,9 +136,9 @@ The visualization interface consists of 6 coordinated views organized in a respo
  
 - **Borough effects**: Strong geographic clustering, especially for Bronx (high pollution) and Staten Island (low pollution)
 - **Temporal stability**: Neighborhoods in center of embedding show higher year-to-year variation
-- **Correlation**: Clear positive relationship between PM2.5 and Ozone ER visits (visible in scatterplot from previous dashboard)
+- **Correlation**: Clear positive relationship between PM2.5 and Ozone ER visits (visible in scatterplot)
 - **Hunts Point-Mott Haven**: Extreme outlier with highest combined pollution
-- **Staten Island clusters**: Geographically and air-quality-wise distinct from other boroughs
+- **Staten Island clusters**: Geographically and air-quality-wise distinct from other boroughs (Overall less pollution)
 
 ---
 
@@ -189,7 +189,7 @@ or
 - **Python**: Data processing, scikit-learn, UMAP
 - **Vega-Lite**: Declarative visualization specifications
 - **JavaScript**: Dynamic view updates and interaction
-- **HTML/CSS**: Responsive layout
+- **HTML/CSS**: Responsive UI layout
 ---
 
 ## Data Attribution
@@ -203,3 +203,4 @@ Data sourced from NYC Environment & Health Data Portal (https://a816-dohbesp.nyc
 ---
 
 _CS 424 - Visualization & Visual Analytics - Fall 2025_
+
