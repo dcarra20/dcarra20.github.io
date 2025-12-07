@@ -83,7 +83,7 @@ The visualization interface consists of 6 coordinated views organized in a respo
       - X/Y axes: UMAP/PCA/t-SNE dimensions (user-selectable to see different embeddings)
       - Size: Air quality score (larger circle = worse pollution)
       - Color: Borough
-      - Interaction: Click to select neighborhoods; selection propagates to all views
+      - Interaction: Click to select neighborhoods; selection effect scatter plot and NYC Maps
    **Borough Bar Chart**: Counts of neighborhoods per borough
       - Provides borough-level overview
       - Highlights selected borough
@@ -108,7 +108,7 @@ The visualization interface consists of 6 coordinated views organized in a respo
 ### Interaction Design
 
 - **Shared selection**: Parameter `neighborhood_select` links all views
-- **Visual feedback**: Selected points show full opacity, stroke highlight
+- **Visual feedback**: Selected points show full opacity and are linked to the spatial vizualizations
 - **Tooltips**: Hover for detailed neighborhood statistics
 - **Responsive layout**: Grid adapts to screen size (3→2→1 columns)
 
@@ -180,7 +180,7 @@ or
 **Interact with visualizations**:
    - Select projection method from dropdown
    - Click neighborhoods in embedding plot
-   - Observe linked updates across all views
+   - Observe linked view update across scatterplot and map visuals
 
 ---
 
@@ -203,4 +203,3 @@ Data sourced from NYC Environment & Health Data Portal (https://a816-dohbesp.nyc
 ---
 
 _CS 424 - Visualization & Visual Analytics - Fall 2025_
-

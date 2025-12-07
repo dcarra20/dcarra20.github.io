@@ -3,6 +3,11 @@ let currentMethod = "UMAP";
 let currentOzoneYear = 2016;
 let currentPM25Year = 2016;
 
+// Store views for linking
+let embeddingView = null;
+let ozoneMapView = null;
+let pm25MapView = null;
+
 // Load data and initialize visualizations
 async function init() {
   try {
@@ -17,6 +22,46 @@ async function init() {
     createBoroughBar();
   } catch (error) {
     console.error("Error loading data:", error);
+  }
+}
+
+// Setup linking between scatter plot and maps
+function setupScatterMapLinking() {
+  if (embeddingView && ozoneMapView && pm25MapView) {
+    // Embedding plot → Maps
+    embeddingView.addSignalListener("pts_tuple", function (name, value) {
+      if (value) {
+        ozoneMapView.signal("pts_tuple", value);
+        ozoneMapView.runAsync();
+
+        pm25MapView.signal("pts_tuple", value);
+        pm25MapView.runAsync();
+      }
+    });
+
+    // Ozone map → Embedding plot and PM2.5 map
+    ozoneMapView.addSignalListener("pts_tuple", function (name, value) {
+      if (value) {
+        embeddingView.signal("pts_tuple", value);
+        embeddingView.runAsync();
+
+        pm25MapView.signal("pts_tuple", value);
+        pm25MapView.runAsync();
+      }
+    });
+
+    // PM2.5 map → Embedding plot and Ozone map
+    pm25MapView.addSignalListener("pts_tuple", function (name, value) {
+      if (value) {
+        embeddingView.signal("pts_tuple", value);
+        embeddingView.runAsync();
+
+        ozoneMapView.signal("pts_tuple", value);
+        ozoneMapView.runAsync();
+      }
+    });
+
+    console.log("Scatter-map linking setup complete!");
   }
 }
 
@@ -103,7 +148,12 @@ function createEmbeddingPlot() {
     },
   };
 
-  vegaEmbed("#embedding-plot", spec, { actions: false });
+  vegaEmbed("#embedding-plot", spec, { actions: false }).then(function (
+    result
+  ) {
+    embeddingView = result.view;
+    setupScatterMapLinking();
+  });
 }
 
 // 2. Ozone Distribution (Histogram)
@@ -224,10 +274,6 @@ function createPM25Distribution() {
   vegaEmbed("#pm25-distribution", spec, { actions: false });
 }
 
-// Store map views for linking
-let ozoneMapView = null;
-let pm25MapView = null;
-
 // 4. Ozone Map (Choropleth)
 function createOzoneMap() {
   const spec = {
@@ -284,7 +330,7 @@ function createOzoneMap() {
 
   vegaEmbed("#ozone-map", spec, { actions: false }).then(function (result) {
     ozoneMapView = result.view;
-    setupMapLinking();
+    setupScatterMapLinking();
   });
 }
 
@@ -344,31 +390,8 @@ function createPM25Map() {
 
   vegaEmbed("#pm25-map", spec, { actions: false }).then(function (result) {
     pm25MapView = result.view;
-    setupMapLinking();
+    setupScatterMapLinking();
   });
-}
-
-// Link the two maps together
-function setupMapLinking() {
-  if (ozoneMapView && pm25MapView) {
-    // When ozone map selection changes, update PM2.5 map
-    ozoneMapView.addSignalListener("pts_tuple", function (name, value) {
-      if (value) {
-        pm25MapView.signal("pts_tuple", value);
-        pm25MapView.runAsync();
-      }
-    });
-
-    // When PM2.5 map selection changes, update ozone map
-    pm25MapView.addSignalListener("pts_tuple", function (name, value) {
-      if (value) {
-        ozoneMapView.signal("pts_tuple", value);
-        ozoneMapView.runAsync();
-      }
-    });
-
-    console.log("Map linking setup complete");
-  }
 }
 
 // 6. Borough Bar Chart
